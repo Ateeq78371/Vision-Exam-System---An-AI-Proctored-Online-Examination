@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Questions · {{ quiz.title }}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #edf5f9;
+            padding: 2rem;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+        }
+
+        .main-wrapper {
+            max-width: 950px;
+            width: 100%;
+        }
+
+        /* Header */
+        .page-header {
+            background: white;
+            border-radius: 2rem 2rem 0 0;
+            padding: 1.8rem 2.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            border-bottom: 1px solid #d9e5f0;
+            box-shadow: 0 8px 20px -8px rgba(0,32,64,0.1);
+        }
+
+        .page-header .icon-box {
+            background: linear-gradient(145deg, #1e3f60, #0f2b45);
+            width: 65px;
+            height: 65px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffb05a;
+            font-size: 2.2rem;
+        }
+
+        .header-title h1 {
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: #0b263f;
+        }
+
+        .header-title p {
+            color: #5f7b9c;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Main content */
+        .content-area {
+            background: white;
+            border-radius: 0 0 2rem 2rem;
+            padding: 2.5rem;
+            box-shadow: 0 20px 40px -12px rgba(8,40,70,0.2);
+        }
+
+        /* Form card */
+        .form-card {
+            background: #f5faff;
+            border-radius: 1.8rem;
+            padding: 2rem;
+            margin-bottom: 2.5rem;
+            border: 1px solid #cddef5;
+        }
+
+        .form-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.8rem;
+            color: #173a5c;
+            font-size: 1.3rem;
+        }
+
+        .form-card h3 i {
+            background: #173a5c;
+            color: white;
+            padding: 0.3rem;
+            border-radius: 10px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.2rem;
+        }
+
+        .full-row {
+            grid-column: span 2;
+        }
+
+        .field {
+            margin-bottom: 0.8rem;
+        }
+
+        .field label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #2a4b77;
+            margin-left: 0.8rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .field input, .field textarea, .field select {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            border: 2px solid #d7e4f5;
+            border-radius: 3rem;
+            font-family: 'Inter', sans-serif;
+            background: white;
+            transition: 0.2s;
+        }
+
+        .field textarea {
+            border-radius: 2rem;
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .field input:focus, .field textarea:focus, .field select:focus {
+            outline: none;
+            border-color: #1e4d7c;
+            box-shadow: 0 0 0 3px rgba(30,77,124,0.15);
+        }
+
+        .btn-add {
+            background: linear-gradient(105deg, #1e4d7c, #0f2f50);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 3rem;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            cursor: pointer;
+            transition: 0.2s;
+            width: 100%;
+            margin-top: 1.2rem;
+        }
+
+        .btn-add:hover {
+            background: linear-gradient(105deg, #2665a0, #123f66);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -8px #123f66;
+        }
+
+        /* Questions list */
+        .list-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 2rem 0 1.2rem;
+        }
+
+        .list-header h3 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .badge-count {
+            background: #1e4d7c;
+            color: white;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+        }
+
+        .question-item {
+            background: #f8fdff;
+            border-left: 6px solid #1e4d7c;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            margin-bottom: 1.2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 5px 15px -5px rgba(0,0,0,0.05);
+        }
+
+        .question-content {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .q-text {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .options-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 0.5rem 0;
+            color: #2b4e72;
+        }
+
+        .options-row span {
+            background: #e8f0fe;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+        }
+
+        .correct-highlight {
+            display: inline-block;
+            background: #1f8b5c;
+            color: white;
+            padding: 0.2rem 1.2rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 0.3rem;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        .action-btn {
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .edit-btn {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffe69c;
+        }
+
+        .edit-btn:hover {
+            background: #ffe49e;
+        }
+
+        .delete-btn {
+            background: #f8dddd;
+            color: #a11f1f;
+            border: 1px solid #fbb1b1;
+        }
+
+        .delete-btn:hover {
+            background: #fbb1b1;
+        }
+
+        .finish-btn {
+            background: #1f8b5c;
+            color: white;
+            border: none;
+            padding: 1.1rem;
+            border-radius: 3rem;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            cursor: pointer;
+            transition: 0.2s;
+            width: 100%;
+            margin-top: 2rem;
+        }
+
+        .finish-btn:hover {
+            background: #166b45;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -8px #0a4129;
+        }
+
+        @media (max-width: 650px) {
+            .form-grid { grid-template-columns: 1fr; }
+            .full-row { grid-column: span 1; }
+            .question-item { flex-direction: column; align-items: start; }
+            .action-buttons { margin-top: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-wrapper">
+    <div class="page-header">
+        <div class="icon-box"><i class="fas fa-layer-group"></i></div>
+        <div class="header-title">
+            <h1>{{ quiz.title }}</h1>
+            <p><i class="fas fa-pencil-ruler"></i> Build your question bank</p>
+        </div>
+    </div>
+
+    <div class="content-area">
+        <!-- Add question form -->
+        <div class="form-card">
+            <h3><i class="fas fa-plus"></i> Add New Question</h3>
+            <form method="POST">
+                {% csrf_token %}
+                
+                <div class="field full-row">
+                    <label>QUESTION TEXT</label>
+                    <textarea name="question_text" placeholder="Enter your question here..." required></textarea>
+                </div>
+
+                <div class="form-grid">
+                    <div class="field">
+                        <label>OPTION A</label>
+                        <input type="text" name="option_a" placeholder="Option A" required>
+                    </div>
+                    <div class="field">
+                        <label>OPTION B</label>
+                        <input type="text" name="option_b" placeholder="Option B" required>
+                    </div>
+                    <div class="field">
+                        <label>OPTION C</label>
+                        <input type="text" name="option_c" placeholder="Option C" required>
+                    </div>
+                    <div class="field">
+                        <label>OPTION D</label>
+                        <input type="text" name="option_d" placeholder="Option D" required>
+                    </div>
+                </div>
+
+                <div class="field full-row">
+                    <label>CORRECT OPTION</label>
+                    <select name="correct_option" required>
+                        <option value="" disabled selected>Select correct answer</option>
+                        <option value="A">A</option>
+                        <option value="B">B</option>
+                        <option value="C">C</option>
+                        <option value="D">D</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-add">
+                    <i class="fas fa-save"></i> Add to Quiz
+                </button>
+            </form>
+        </div>
+
+        <!-- Questions list -->
+        <div class="list-header">
+            <h3><i class="fas fa-list"></i> Questions</h3>
+            <span class="badge-count">{{ questions|length }}</span>
+        </div>
+
+        {% for q in questions %}
+        <div class="question-item">
+            <div class="question-content">
+                <div class="q-text">{{ forloop.counter }}. {{ q.question_text }}</div>
+                <div class="options-row">
+                    <span>A: {{ q.option_a }}</span>
+                    <span>B: {{ q.option_b }}</span>
+                    <span>C: {{ q.option_c }}</span>
+                    <span>D: {{ q.option_d }}</span>
+                </div>
+                <span class="correct-highlight"><i class="fas fa-check"></i> Correct: {{ q.correct_option }}</span>
+            </div>
+            <div class="action-buttons">
+                <a href="{% url 'edit_question' q.id %}" class="action-btn edit-btn"><i class="fas fa-edit"></i> Edit</a>
+                <a href="{% url 'delete_question' q.id %}" class="action-btn delete-btn" onclick="return confirm('Delete this question permanently?')"><i class="fas fa-trash"></i> Delete</a>
+            </div>
+        </div>
+        {% empty %}
+        <div style="text-align: center; padding: 2.5rem; background: #f9fcff; border-radius: 2rem;">
+            <i class="fas fa-box-open" style="font-size: 3rem; color: #a0b8d0;"></i>
+            <p style="color: #475569;">No questions yet. Add your first question above.</p>
+        </div>
+        {% endfor %}
+
+        <form action="{% url 'teacher_dashboard' %}">
+            <button type="submit" class="finish-btn">
+                <i class="fas fa-check-double"></i> Finish & Publish Quiz
+            </button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

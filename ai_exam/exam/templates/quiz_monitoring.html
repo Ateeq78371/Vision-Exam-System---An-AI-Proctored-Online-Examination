@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live AI Monitoring · Vision Exam</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f0f4fa;
+            color: #1e2b3c;
+        }
+
+        /* Header */
+        .dashboard-header {
+            background: linear-gradient(135deg, #0a1a2f, #132b44);
+            padding: 1.2rem 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: white;
+            box-shadow: 0 10px 30px -5px rgba(0,0,0,0.3);
+            border-bottom: 1px solid #2d4f72;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .header-left .logo-icon {
+            font-size: 2rem;
+            color: #ff9f4b;
+            background: rgba(255,255,255,0.1);
+            width: 50px;
+            height: 50px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quiz-info h2 {
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .quiz-info p {
+            font-size: 0.85rem;
+            opacity: 0.7;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .live-indicator {
+            background: #d93838;
+            padding: 0.5rem 1.5rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            box-shadow: 0 0 0 3px rgba(220, 70, 70, 0.4);
+        }
+
+        .live-indicator i {
+            font-size: 0.7rem;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0.3; }
+            100% { opacity: 1; }
+        }
+
+        /* Stats bar */
+        .stats-bar {
+            background: white;
+            padding: 1rem 2.5rem;
+            display: flex;
+            gap: 2.5rem;
+            border-bottom: 1px solid #e2e8f0;
+            box-shadow: 0 5px 15px -8px rgba(0,0,0,0.1);
+        }
+
+        .stat-block {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .stat-block i {
+            font-size: 1.5rem;
+            color: #2c5a8c;
+        }
+
+        .stat-block .stat-info h4 {
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+
+        .stat-block .stat-info span {
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        /* Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 1.8rem;
+            padding: 2rem;
+        }
+
+        /* Card */
+        .student-card {
+            background: white;
+            border-radius: 1.8rem;
+            overflow: hidden;
+            box-shadow: 0 15px 30px -12px rgba(0,35,70,0.15);
+            transition: transform 0.25s, box-shadow 0.25s;
+            border: 1px solid #dee9f5;
+        }
+
+        .student-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 25px 40px -15px #1e3f60;
+        }
+
+        .card-header {
+            padding: 1.2rem 1.2rem 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .avatar {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(145deg, #1d4560, #12314a);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+            border: 2px solid #b3d6ff;
+        }
+
+        .student-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .student-id {
+            font-size: 0.75rem;
+            color: #6d7f94;
+        }
+
+        .status-badge {
+            margin: 0 1.2rem 0.8rem;
+            padding: 0.5rem 0;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .status-normal {
+            background: #deffe8;
+            color: #0c6b41;
+            border: 1px solid #9fdbb8;
+        }
+
+        .status-cheating {
+            background: #ffe5e5;
+            color: #b91c1c;
+            border: 1px solid #fbb5b5;
+        }
+
+        .snapshot-container {
+            width: 100%;
+            height: 170px;
+            overflow: hidden;
+            border-top: 3px solid #e8f0fe;
+            border-bottom: 3px solid #e8f0fe;
+        }
+
+        .snapshot-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity 0.2s;
+        }
+
+        .card-footer {
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: #445f7a;
+        }
+
+        .card-footer i {
+            margin-right: 0.3rem;
+            color: #627d9e;
+        }
+
+        .no-data {
+            grid-column: 1/-1;
+            text-align: center;
+            padding: 3rem;
+            background: white;
+            border-radius: 2rem;
+            color: #64748b;
+        }
+
+        @media (max-width: 700px) {
+            .dashboard-header { flex-direction: column; align-items: start; gap: 1rem; }
+            .stats-bar { flex-wrap: wrap; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="dashboard-header">
+    <div class="header-left">
+        <div class="logo-icon"><i class="fas fa-eye"></i></div>
+        <div class="quiz-info">
+            <h2>{{ quiz.title }}</h2>
+            <p><i class="far fa-clock"></i> Live Proctoring Session</p>
+        </div>
+    </div>
+    <div class="live-indicator">
+        <i class="fas fa-circle"></i> LIVE · Auto-refresh 3s
+    </div>
+</div>
+
+<div class="stats-bar">
+    <div class="stat-block">
+        <i class="fas fa-users"></i>
+        <div class="stat-info">
+            <h4>TOTAL STUDENTS</h4>
+            <span>{{ attempts|length }}</span>
+        </div>
+    </div>
+    <div class="stat-block">
+        <i class="fas fa-check-circle" style="color:#0c6b41;"></i>
+        <div class="stat-info">
+            <h4>NORMAL</h4>
+            <span id="normal-count">0</span>
+        </div>
+    </div>
+    <div class="stat-block">
+        <i class="fas fa-exclamation-triangle" style="color:#b91c1c;"></i>
+        <div class="stat-info">
+            <h4>CHEATING</h4>
+            <span id="cheating-count">0</span>
+        </div>
+    </div>
+</div>
+
+<div class="grid" id="studentsGrid">
+    {% for attempt in attempts %}
+    <div class="student-card" id="student-{{ attempt.student.id }}" data-student-id="{{ attempt.student.id }}">
+        <div class="card-header">
+            <div class="avatar">{{ attempt.student.user.username|first|upper }}</div>
+            <div>
+                <div class="student-name">{{ attempt.student.user.username }}</div>
+                <div class="student-id">ID: STU{{ attempt.student.id|stringformat:"04d" }}</div>
+            </div>
+        </div>
+        <div class="status-badge status-normal" id="status-{{ attempt.student.id }}">
+            <i class="fas fa-check-circle"></i> Normal
+        </div>
+        <div class="snapshot-container">
+            <img id="img-{{ attempt.student.id }}" src="{% if attempt.snapshots.last %}{{ attempt.snapshots.last.image.url }}{% else %}https://placehold.co/600x400?text=No+Capture{% endif %}" alt="Student">
+        </div>
+        <div class="card-footer">
+            <span><i class="fas fa-star"></i> <span id="marks-{{ attempt.student.id }}">{{ attempt.marks_obtained }}</span></span>
+            <span><i class="fas fa-calendar-alt"></i> <span id="time-{{ attempt.student.id }}">{{ attempt.attempt_time|date:"H:i" }}</span></span>
+        </div>
+    </div>
+    {% empty %}
+    <div class="no-data">
+        <i class="fas fa-user-slash" style="font-size: 3rem; opacity: 0.3;"></i>
+        <h3>No active students</h3>
+        <p>Waiting for participants to join...</p>
+    </div>
+    {% endfor %}
+</div>
+
+<script>
+    async function refreshMonitoring() {
+        try {
+            const res = await fetch("{% url 'fetch_student_snapshots' quiz.id %}");
+            const data = await res.json();
+            
+            let normal = 0, cheating = 0;
+            
+            data.students.forEach(s => {
+                const card = document.getElementById(`student-${s.id}`);
+                if (!card) return;
+                
+                const statusEl = document.getElementById(`status-${s.id}`);
+                const imgEl = document.getElementById(`img-${s.id}`);
+                const marksEl = document.getElementById(`marks-${s.id}`);
+                const timeEl = document.getElementById(`time-${s.id}`);
+
+                if (s.cheating_detected) {
+                    statusEl.className = "status-badge status-cheating";
+                    statusEl.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Cheating Detected';
+                    cheating++;
+                } else {
+                    statusEl.className = "status-badge status-normal";
+                    statusEl.innerHTML = '<i class="fas fa-check-circle"></i> Normal';
+                    normal++;
+                }
+
+                if (s.latest_snapshot) {
+                    imgEl.src = s.latest_snapshot + "?t=" + Date.now();
+                }
+
+                if (marksEl) marksEl.innerText = s.marks_obtained || 0;
+                if (timeEl) timeEl.innerText = s.attempt_time || '';
+            });
+
+            // Update stats
+            document.getElementById('normal-count').innerText = normal;
+            document.getElementById('cheating-count').innerText = cheating;
+            
+        } catch (e) {
+            console.error("Refresh error", e);
+        }
+    }
+
+    // Initial update
+    setTimeout(refreshMonitoring, 500);
+    setInterval(refreshMonitoring, 3000);
+</script>
+
+</body>
+</html>

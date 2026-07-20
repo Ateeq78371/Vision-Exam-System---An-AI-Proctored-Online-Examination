@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create New Quiz · Vision Exam</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #eef2f7 0%, #dde5f0 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .quiz-card {
+            max-width: 600px;
+            width: 100%;
+            background: white;
+            border-radius: 2.5rem;
+            box-shadow: 0 30px 60px -20px rgba(5, 40, 70, 0.4);
+            overflow: hidden;
+        }
+
+        .card-gradient-header {
+            background: linear-gradient(115deg, #0b223a, #153e5c);
+            padding: 2rem 2.5rem;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+        }
+
+        .card-gradient-header i {
+            font-size: 2.8rem;
+            background: rgba(255,255,255,0.15);
+            width: 70px;
+            height: 70px;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffad5a;
+        }
+
+        .header-text h2 {
+            font-weight: 700;
+            font-size: 1.8rem;
+        }
+
+        .header-text p {
+            opacity: 0.8;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card-body {
+            padding: 2.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #1e3a5f;
+            margin-bottom: 0.4rem;
+        }
+
+        .form-group label i {
+            width: 1.5rem;
+            color: #f09b43;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border: 2px solid #e0eaf5;
+            border-radius: 3rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: 0.2s;
+            background: #fafdff;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #1e4d7c;
+            box-shadow: 0 0 0 4px rgba(30,77,124,0.1);
+        }
+
+        .double-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+        }
+
+        .btn-submit {
+            background: linear-gradient(105deg, #1e4d7c, #0f2f50);
+            color: white;
+            border: none;
+            padding: 1.2rem;
+            border-radius: 3rem;
+            font-weight: 700;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            width: 100%;
+            margin-top: 1rem;
+            border: 1px solid #5599d4;
+        }
+
+        .btn-submit:hover {
+            background: linear-gradient(105deg, #2665a0, #123f66);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px -10px #0f2f50;
+        }
+
+        .hint-text {
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-top: 0.3rem;
+            margin-left: 1rem;
+        }
+
+        @media (max-width: 500px) {
+            .double-row { grid-template-columns: 1fr; }
+            .card-gradient-header { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-card">
+    <div class="card-gradient-header">
+        <i class="fas fa-pen-fancy"></i>
+        <div class="header-text">
+            <h2>Create New Quiz</h2>
+            <p><i class="fas fa-robot"></i> AI-powered assessment setup</p>
+        </div>
+    </div>
+
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label><i class="fas fa-heading"></i> Quiz Title</label>
+                <input type="text" name="title" class="input-field" placeholder="e.g. Mid Term Mathematics" required>
+            </div>
+
+            <div class="double-row">
+                <div class="form-group">
+                    <label><i class="fas fa-star"></i> Total Marks</label>
+                    <input type="number" name="total_marks" class="input-field" placeholder="100" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-hourglass"></i> Duration (min)</label>
+                    <input type="number" name="duration_minutes" class="input-field" placeholder="60" min="1" required>
+                </div>
+            </div>
+
+            <div class="double-row">
+                <div class="form-group">
+                    <label><i class="fas fa-play"></i> Start Time</label>
+                    <input type="datetime-local" name="start_time" class="input-field" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-stop"></i> End Time</label>
+                    <input type="datetime-local" name="end_time" class="input-field" required>
+                </div>
+            </div>
+            <div class="hint-text">
+                <i class="fas fa-info-circle"></i> End time must be after start time
+            </div>
+
+            <button type="submit" class="btn-submit">
+                <i class="fas fa-magic"></i> Generate Quiz
+                <i class="fas fa-arrow-right"></i>
+            </button>
+        </form>
+
+        <div style="margin-top: 1.8rem; text-align: center; border-top: 1px dashed #cbd5e1; padding-top: 1.2rem; color: #62748b; font-size: 0.85rem;">
+            <i class="fas fa-shield"></i> AI proctoring will be automatically enabled
+        </div>
+    </div>
+</div>
+
+<script>
+    document.querySelector('form').addEventListener('submit', function(e) {
+        const start = document.querySelector('[name="start_time"]').value;
+        const end = document.querySelector('[name="end_time"]').value;
+        if (start && end && new Date(start) >= new Date(end)) {
+            e.preventDefault();
+            alert('Error: End time must be after start time');
+        }
+    });
+</script>
+
+</body>
+</html>

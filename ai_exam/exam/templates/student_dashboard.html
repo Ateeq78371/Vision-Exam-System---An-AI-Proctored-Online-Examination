@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard · Vision Exam</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #0e1e32 0%, #1b3853 100%);
+            min-height: 100vh;
+            padding: 2rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated background elements */
+        .bg-orb {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255, 165, 80, 0.08) 0%, transparent 60%);
+            border-radius: 50%;
+            top: -200px;
+            right: -100px;
+            animation: float1 25s infinite alternate ease-in-out;
+            z-index: 0;
+        }
+
+        .bg-orb-2 {
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(70, 150, 255, 0.08) 0%, transparent 60%);
+            border-radius: 50%;
+            bottom: -150px;
+            left: -150px;
+            animation: float2 30s infinite alternate ease-in-out;
+            z-index: 0;
+        }
+
+        @keyframes float1 {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(-60px, 40px) scale(1.1); }
+        }
+
+        @keyframes float2 {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(50px, -60px) scale(1.2); }
+        }
+
+        /* Main container */
+        .dashboard-container {
+            position: relative;
+            z-index: 10;
+            max-width: 1100px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* Header Card */
+        .header-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 2.5rem;
+            padding: 1.8rem 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 25px 50px -15px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .welcome-section {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .avatar-circle {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(145deg, #ff8a5c, #ff4f7e);
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            box-shadow: 0 15px 25px -8px #b23f5e, 0 0 0 3px rgba(255, 215, 150, 0.4) inset;
+        }
+
+        .welcome-text h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1e3f60;
+            margin-bottom: 0.3rem;
+        }
+
+        .welcome-text p {
+            color: #5f7b9c;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .welcome-text p i {
+            color: #ff9f4b;
+        }
+
+        .logout-btn {
+            background: #fff1f1;
+            color: #b91c1c;
+            text-decoration: none;
+            padding: 0.9rem 2rem;
+            border-radius: 60px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            transition: all 0.3s;
+            border: 1px solid #ffb3b3;
+        }
+
+        .logout-btn:hover {
+            background: #ffe5e5;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -8px #b91c1c;
+        }
+
+        .logout-btn i {
+            font-size: 1rem;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 2rem;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 15px 30px -12px rgba(0, 0, 0, 0.3);
+        }
+
+        .stat-icon {
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(145deg, #1e4d7c, #0f2f50);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffb05a;
+            font-size: 1.5rem;
+        }
+
+        .stat-content h3 {
+            font-size: 0.9rem;
+            color: #64748b;
+            margin-bottom: 0.2rem;
+        }
+
+        .stat-content .stat-number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1e3f60;
+        }
+
+        /* Section Title */
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        .section-title i {
+            font-size: 1.8rem;
+            color: #ffb05a;
+            background: rgba(255,255,255,0.1);
+            padding: 0.8rem;
+            border-radius: 18px;
+        }
+
+        .section-title h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        /* Quiz Grid */
+        .quiz-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .quiz-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 2rem;
+            padding: 1.8rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .quiz-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 45px -15px rgba(0, 0, 0, 0.4);
+        }
+
+        .quiz-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .quiz-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(145deg, #ff8a5c, #ff4f7e);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+        }
+
+        .quiz-header h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1e3f60;
+        }
+
+        .quiz-details {
+            margin: 1rem 0;
+            padding: 0.8rem 0;
+            border-top: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .detail-row {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin: 0.6rem 0;
+            color: #475569;
+            font-size: 0.95rem;
+        }
+
+        .detail-row i {
+            width: 1.2rem;
+            color: #ff9f4b;
+        }
+
+        .quiz-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 1rem;
+        }
+
+        .status-badge {
+            padding: 0.4rem 1.2rem;
+            border-radius: 60px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .status-available {
+            background: #deffe8;
+            color: #0c6b41;
+            border: 1px solid #9fdbb8;
+        }
+
+        .status-expired {
+            background: #ffe5e5;
+            color: #b91c1c;
+            border: 1px solid #fbb5b5;
+        }
+
+        .attempt-btn {
+            background: linear-gradient(105deg, #1e4d7c, #0f2f50);
+            color: white;
+            text-decoration: none;
+            padding: 0.7rem 1.8rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: 0.2s;
+            border: 1px solid #5599d4;
+        }
+
+        .attempt-btn:hover {
+            background: linear-gradient(105deg, #2665a0, #123f66);
+            transform: scale(1.05);
+        }
+
+        .attempt-btn.disabled {
+            background: #cbd5e1;
+            pointer-events: none;
+            opacity: 0.7;
+            border-color: #94a3b8;
+        }
+
+        .empty-state {
+            grid-column: 1/-1;
+            background: rgba(255,255,255,0.1);
+            border-radius: 2rem;
+            padding: 3rem;
+            text-align: center;
+            color: white;
+            border: 2px dashed rgba(255,255,255,0.2);
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            color: #ffb05a;
+            margin-bottom: 1rem;
+            opacity: 0.7;
+        }
+
+        /* Recent Activity Section */
+        .recent-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 2.5rem;
+            padding: 2rem;
+            margin-top: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .recent-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .recent-header i {
+            font-size: 1.5rem;
+            color: #ffb05a;
+            background: #1e3f60;
+            padding: 0.8rem;
+            border-radius: 16px;
+        }
+
+        .recent-header h3 {
+            font-size: 1.3rem;
+            color: #1e3f60;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .activity-badge {
+            width: 40px;
+            height: 40px;
+            background: #f1f5f9;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1e4d7c;
+        }
+
+        .activity-text h4 {
+            font-weight: 600;
+            color: #1e3f60;
+        }
+
+        .activity-text p {
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+
+        .activity-score {
+            font-weight: 700;
+            color: #0c6b41;
+        }
+
+        /* Notification Toast */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #ef4444;
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 25px rgba(239, 68, 68, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            z-index: 1000;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification i {
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 700px) {
+            body { padding: 1rem; }
+            .header-card { flex-direction: column; align-items: start; }
+            .stats-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background orbs -->
+    <div class="bg-orb"></div>
+    <div class="bg-orb-2"></div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification">
+        <i class="fas fa-trash-alt"></i>
+        <span id="notificationMessage"></span>
+    </div>
+
+    <div class="dashboard-container">
+        <!-- Header with user info -->
+        <div class="header-card">
+            <div class="welcome-section">
+                <div class="avatar-circle">
+                    {{ student.user.username|first|upper }}
+                </div>
+                <div class="welcome-text">
+                    <h1>Welcome back, {{ student.user.username }}!</h1>
+                    <p><i class="fas fa-id-card"></i> Student ID: STU{{ student.id|stringformat:"04d" }}</p>
+                </div>
+            </div>
+            <a href="{% url 'logout' %}" class="logout-btn">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-pencil-alt"></i></div>
+                <div class="stat-content">
+                    <h3>Available Quizzes</h3>
+                    <span class="stat-number" id="availableCount">{{ quizzes|length }}</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+                <div class="stat-content">
+                    <h3>Completed</h3>
+                    <span class="stat-number">{{ completed_count|default:"0" }}</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-star"></i></div>
+                <div class="stat-content">
+                    <h3>Avg. Score</h3>
+                    <span class="stat-number">{{ avg_score|default:"0" }}%</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Available Quizzes Section -->
+        <div class="section-title">
+            <i class="fas fa-layer-group"></i>
+            <h2>Available Quizzes</h2>
+        </div>
+
+        <div class="quiz-grid" id="quizGrid">
+            {% for quiz in quizzes %}
+            <div class="quiz-card" data-quiz-id="{{ quiz.id }}" data-due-date="{{ quiz.end_time|date:'Y-m-d H:i:s' }}">
+                <div class="quiz-header">
+                    <div class="quiz-icon">
+                        <i class="fas fa-pen-fancy"></i>
+                    </div>
+                    <h3>{{ quiz.title }}</h3>
+                </div>
+                
+                <div class="quiz-details">
+                    <div class="detail-row">
+                        <i class="fas fa-star"></i>
+                        <span>Total Marks: <strong>{{ quiz.total_marks }}</strong></span>
+                    </div>
+                    <div class="detail-row">
+                        <i class="fas fa-hourglass"></i>
+                        <span>Duration: <strong>{{ quiz.duration_minutes }} minutes</strong></span>
+                    </div>
+                    <div class="detail-row">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Start: <strong>{{ quiz.start_time|date:"d M, H:i" }}</strong></span>
+                    </div>
+                </div>
+
+                <div class="quiz-footer">
+                    {% if quiz.is_available %}
+                        <span class="status-badge status-available">
+                            <i class="fas fa-circle"></i> Available
+                        </span>
+                        <a href="{% url 'take_quiz' quiz.id %}" class="attempt-btn">
+                            <i class="fas fa-play"></i> Attempt
+                        </a>
+                    {% else %}
+                        <span class="status-badge status-expired">
+                            <i class="fas fa-clock"></i> Expired
+                        </span>
+                        <span class="attempt-btn disabled">
+                            <i class="fas fa-ban"></i> Closed
+                        </span>
+                    {% endif %}
+                </div>
+            </div>
+            {% empty %}
+            <div class="empty-state">
+                <i class="fas fa-inbox"></i>
+                <h3>No Quizzes Available</h3>
+                <p>Check back later for new quizzes from your teachers.</p>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Recent Activity Section -->
+        {% if recent_attempts %}
+        <div class="recent-section">
+            <div class="recent-header">
+                <i class="fas fa-history"></i>
+                <h3>Recent Activity</h3>
+            </div>
+            
+            {% for attempt in recent_attempts %}
+            <div class="activity-item">
+                <div class="activity-info">
+                    <div class="activity-badge">
+                        <i class="fas fa-pencil-alt"></i>
+                    </div>
+                    <div class="activity-text">
+                        <h4>{{ attempt.quiz.title }}</h4>
+                        <p><i class="far fa-clock"></i> {{ attempt.attempt_time|date:"d M, H:i" }}</p>
+                    </div>
+                </div>
+                <div class="activity-score">
+                    {{ attempt.marks_obtained }}/{{ attempt.quiz.total_marks }}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Footer Note -->
+        <div style="margin-top: 2rem; text-align: center; color: rgba(255,255,255,0.5); font-size: 0.8rem;">
+            <i class="fas fa-eye"></i> All quiz attempts are monitored by AI proctoring system
+        </div>
+    </div>
+
+    <script>
+        // Show notification function
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            const messageSpan = document.getElementById('notificationMessage');
+            messageSpan.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Auto-delete expired quizzes
+        function deleteExpiredQuizzes() {
+            const quizCards = document.querySelectorAll('.quiz-card');
+            const now = new Date();
+            let deletedCount = 0;
+            
+            quizCards.forEach(card => {
+                const dueDateStr = card.dataset.dueDate;
+                if (dueDateStr) {
+                    const dueDate = new Date(dueDateStr);
+                    if (dueDate < now) {
+                        card.remove();
+                        deletedCount++;
+                    }
+                }
+            });
+            
+            // Update available count
+            const remainingQuizzes = document.querySelectorAll('.quiz-card').length;
+            document.getElementById('availableCount').textContent = remainingQuizzes;
+            
+            // Show notification if quizzes deleted
+            if (deletedCount > 0) {
+                showNotification(`${deletedCount} expired quiz(zes) auto-deleted`);
+            }
+            
+            // Show empty state if no quizzes left
+            if (remainin)

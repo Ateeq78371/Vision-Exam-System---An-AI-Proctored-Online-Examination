@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quiz Results</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f6f9;
+padding:40px;
+}
+
+.card{
+width:700px;
+margin:auto;
+background:white;
+padding:25px;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+h2{
+text-align:center;
+margin-bottom:20px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th{
+background:#2b6cb0;
+color:white;
+padding:10px;
+}
+
+td{
+padding:10px;
+border-bottom:1px solid #ddd;
+text-align:center;
+}
+
+.cheat{
+color:red;
+font-weight:bold;
+}
+
+.clean{
+color:green;
+font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>Results for {{ quiz.title }}</h2>
+
+<table>
+
+<tr>
+<th>Student</th>
+<th>Marks</th>
+<th>Attempt Time</th>
+<th>Status</th>
+</tr>
+
+{% for attempt in attempts %}
+
+<tr>
+
+<td>{{ attempt.student.user.username }}</td>
+
+<td>{{ attempt.marks_obtained }}</td>
+
+<td>{{ attempt.attempt_time }}</td>
+
+<td>
+
+{% if attempt.cheating_detected %}
+
+<span class="cheat">⚠ Cheating Detected</span>
+
+{% else %}
+
+<span class="clean">✔ Clean Attempt</span>
+
+{% endif %}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>

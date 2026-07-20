@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>{{ quiz.title }}</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f4f6f9;
+padding:40px;
+}
+
+.quiz-box{
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+max-width:800px;
+margin:auto;
+}
+
+button{
+
+padding:10px 20px;
+
+background:#4CAF50;
+
+border:none;
+
+color:white;
+
+border-radius:8px;
+
+cursor:pointer;
+
+margin-top:20px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="quiz-box">
+
+<h2>{{ quiz.title }}</h2>
+
+<form method="POST">
+
+{% csrf_token %}
+
+{% for q in questions %}
+
+<p><b>{{ q.question_text }}</b></p>
+
+<label>
+<input type="radio" name="q{{ q.id }}" value="A"> {{ q.option_a }}
+</label><br>
+
+<label>
+<input type="radio" name="q{{ q.id }}" value="B"> {{ q.option_b }}
+</label><br>
+
+<label>
+<input type="radio" name="q{{ q.id }}" value="C"> {{ q.option_c }}
+</label><br>
+
+<label>
+<input type="radio" name="q{{ q.id }}" value="D"> {{ q.option_d }}
+</label><br><br>
+
+{% endfor %}
+
+<button type="submit">Submit Quiz</button>
+
+</form>
+
+</div>
+
+<!-- Hidden camera -->
+
+<video id="video" autoplay muted style="display:none;"></video>
+
+<script>
+
+const video=document.getElementById("video")
+
+navigator.mediaDevices.getUserMedia({video:true})
+
+.then(stream=>{
+
+video.srcObject=stream
+
+})
+
+.catch(err=>{
+
+console.log("Camera error",err)
+
+})
+
+setInterval(()=>{
+
+const canvas=document.createElement("canvas")
+
+canvas.width=320
+canvas.height=240
+
+const ctx=canvas.getContext("2d")
+
+ctx.drawImage(video,0,0,320,240)
+
+const image=canvas.toDataURL("image/png")
+
+fetch("{% url 'save_snapshot' quiz.id %}",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json",
+"X-CSRFToken":"{{ csrf_token }}"
+},
+
+body:JSON.stringify({image:image})
+
+})
+
+},3000)
+
+</script>
+
+</body>
+</html>

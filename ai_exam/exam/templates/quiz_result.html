@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Result · {{ quiz.title }} · Vision Exam</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(145deg, #0e1e32 0%, #1b3853 100%);
+            padding: 1.5rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated background elements */
+        .bg-orb {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255, 165, 80, 0.08) 0%, transparent 60%);
+            border-radius: 50%;
+            top: -200px;
+            right: -100px;
+            animation: float1 25s infinite alternate ease-in-out;
+            z-index: 0;
+        }
+
+        .bg-orb-2 {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(70, 150, 255, 0.08) 0%, transparent 60%);
+            border-radius: 50%;
+            bottom: -150px;
+            left: -150px;
+            animation: float2 30s infinite alternate ease-in-out;
+            z-index: 0;
+        }
+
+        @keyframes float1 {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(-60px, 40px) scale(1.1); }
+        }
+
+        @keyframes float2 {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(50px, -60px) scale(1.2); }
+        }
+
+        /* Main result card */
+        .result-card {
+            position: relative;
+            z-index: 10;
+            max-width: 550px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 3.5rem;
+            padding: 2.8rem 2.5rem;
+            box-shadow: 0 50px 80px -30px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.3) inset;
+            color: #1e2b3c;
+            text-align: center;
+        }
+
+        /* Header with icon */
+        .result-header {
+            margin-bottom: 2rem;
+        }
+
+        .icon-circle {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(145deg, #ff8a5c, #ff4f7e);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 3.5rem;
+            color: white;
+            box-shadow: 0 20px 30px -10px #b23f5e, 0 0 0 4px rgba(255, 215, 150, 0.4) inset;
+        }
+
+        .result-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #1e3f60, #0f2b47);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .quiz-title {
+            font-size: 1.2rem;
+            color: #5f7b9c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .quiz-title i {
+            color: #ff9f4b;
+        }
+
+        /* Score display */
+        .score-container {
+            background: #f5faff;
+            border-radius: 2rem;
+            padding: 2rem;
+            margin: 2rem 0;
+            border: 1px solid #d4e3ff;
+            box-shadow: inset 0 2px 6px #e8f0fe;
+        }
+
+        .attempt-badge {
+            background: #1e3f60;
+            color: white;
+            padding: 0.5rem 1.8rem;
+            border-radius: 60px;
+            display: inline-block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid #ffb05a;
+        }
+
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(145deg, #ff8a5c, #ff5277);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            color: white;
+            box-shadow: 0 15px 25px -8px #b13b55, 0 0 0 4px rgba(255,255,255,0.5) inset;
+        }
+
+        .score-number {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .score-total {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .score-details {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .score-detail-item {
+            text-align: center;
+        }
+
+        .detail-label {
+            font-size: 0.8rem;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .detail-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e3f60;
+        }
+
+        /* Alert messages */
+        .alert-message {
+            margin: 1.5rem 0;
+            padding: 1.2rem 1.5rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.9; }
+            100% { opacity: 1; }
+        }
+
+        .alert-cheating {
+            background: #fee2e2;
+            color: #b91c1c;
+            border: 2px solid #fca5a5;
+        }
+
+        .alert-blocked {
+            background: #fff3cd;
+            color: #856404;
+            border: 2px solid #ffe69c;
+        }
+
+        .alert-cheating i, .alert-blocked i {
+            font-size: 1.3rem;
+        }
+
+        /* Button */
+        .btn-dashboard {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            background: linear-gradient(105deg, #1e4d7c, #0f2f50);
+            color: white;
+            text-decoration: none;
+            padding: 1.2rem 2.5rem;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            border: 1px solid #5599d4;
+            box-shadow: 0 15px 25px -10px #0f2f50;
+            width: 100%;
+            margin-top: 1.5rem;
+        }
+
+        .btn-dashboard:hover {
+            background: linear-gradient(105deg, #2665a0, #123f66);
+            transform: translateY(-3px);
+            box-shadow: 0 20px 30px -12px #0f2f50;
+        }
+
+        .btn-dashboard i {
+            font-size: 1rem;
+        }
+
+        /* Warning footer for cheating */
+        .footer-note {
+            margin-top: 2rem;
+            font-size: 0.8rem;
+            color: #64748b;
+            border-top: 1px dashed #cbd5e1;
+            padding-top: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .footer-note i {
+            color: #ff9f4b;
+        }
+
+        /* Responsive */
+        @media (max-width: 450px) {
+            .result-card {
+                padding: 2rem 1.5rem;
+            }
+            .score-circle {
+                width: 120px;
+                height: 120px;
+            }
+            .score-number {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background orbs -->
+    <div class="bg-orb"></div>
+    <div class="bg-orb-2"></div>
+
+    <div class="result-card">
+        <!-- Header -->
+        <div class="result-header">
+            <div class="icon-circle">
+                <i class="fas fa-clipboard-check"></i>
+            </div>
+            <h1>Quiz Result</h1>
+            <div class="quiz-title">
+                <i class="fas fa-pencil-alt"></i> {{ quiz.title }}
+            </div>
+        </div>
+
+        <!-- Score Section -->
+        <div class="score-container">
+            <div class="attempt-badge">
+                <i class="fas fa-redo-alt"></i> Attempt {{ attempt_number }}/3
+            </div>
+
+            <div class="score-circle">
+                <span class="score-number">{{ score }}</span>
+                <span class="score-total">/ {{ total }}</span>
+            </div>
+
+            <div class="score-details">
+                <div class="score-detail-item">
+                    <div class="detail-label">Correct</div>
+                    <div class="detail-value">{{ score }}</div>
+                </div>
+                <div class="score-detail-item">
+                    <div class="detail-label">Incorrect</div>
+                    <div class="detail-value">{{ total|add:"-"|add:score }}</div>
+                </div>
+                <div class="score-detail-item">
+                    <div class="detail-label">Percentage</div>
+                    <div class="detail-value">{{ percentage|default:0 }}%</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Alert Messages -->
+        {% if cheating_detected %}
+        <div class="alert-message alert-cheating">
+            <i class="fas fa-exclamation-triangle"></i>
+            <span>⚠ Cheating detected! This attempt has been flagged.</span>
+        </div>
+        {% endif %}
+
+        {% if max_alerts_reached %}
+        <div class="alert-message alert-blocked">
+            <i class="fas fa-ban"></i>
+            <span>🚫 You have reached 3 cheating alerts. Quiz is now blocked.</span>
+        </div>
+        {% endif %}
+
+        <!-- Dashboard Button -->
+        <a href="{% url 'student_dashboard' %}" class="btn-dashboard">
+            <i class="fas fa-tachometer-alt"></i> Back to Dashboard
+            <i class="fas fa-arrow-right"></i>
+        </a>
+
+        <!-- Footer Note -->
+        <div class="footer-note">
+            <i class="fas fa-shield-alt"></i>
+            <span>All attempts are monitored by AI proctoring system</span>
+            <i class="fas fa-eye"></i>
+        </div>
+    </div>
+</body>
+</html>

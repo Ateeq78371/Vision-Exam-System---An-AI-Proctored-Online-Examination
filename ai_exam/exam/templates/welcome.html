@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vision Exam · AI Proctored</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* Complete CSS yahan paste karo */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(145deg, #0a1a2f 0%, #1a3a5f 100%);
+            padding: 1.5rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated background elements */
+        .bg-orb {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255, 165, 80, 0.15) 0%, transparent 60%);
+            border-radius: 50%;
+            top: -200px;
+            right: -100px;
+            animation: float1 25s infinite alternate ease-in-out;
+            z-index: 0;
+        }
+
+        .bg-orb-2 {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(70, 150, 255, 0.12) 0%, transparent 60%);
+            border-radius: 50%;
+            bottom: -150px;
+            left: -150px;
+            animation: float2 30s infinite alternate ease-in-out;
+            z-index: 0;
+        }
+
+        .bg-orb-3 {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(200, 120, 255, 0.1) 0%, transparent 60%);
+            border-radius: 50%;
+            top: 20%;
+            left: 10%;
+            animation: float3 35s infinite alternate ease-in-out;
+            z-index: 0;
+        }
+
+        @keyframes float1 {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(-60px, 40px) scale(1.1); }
+        }
+
+        @keyframes float2 {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(50px, -60px) scale(1.2); }
+        }
+
+        @keyframes float3 {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(30px, 30px) rotate(15deg); }
+        }
+
+        /* Main hero card */
+        .hero-card {
+            position: relative;
+            z-index: 10;
+            max-width: 1100px;
+            width: 100%;
+            background: rgba(20, 40, 60, 0.35);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 4rem;
+            padding: 3.5rem 3rem;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 60px 100px -30px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+            color: white;
+            overflow: hidden;
+        }
+
+        /* Inner glow effect */
+        .hero-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,215,150,0.1) 0%, transparent 70%);
+            animation: rotate 40s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Logo section */
+        .logo-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+        }
+
+        .icon-3d {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(145deg, #ff8a5c, #ff4f7e);
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            box-shadow: 0 20px 30px -10px #b23f5e, 0 0 0 3px rgba(255, 200, 150, 0.5) inset;
+            transform: rotate(5deg);
+            transition: transform 0.3s;
+        }
+
+        .icon-3d:hover {
+            transform: rotate(0deg) scale(1.05);
+        }
+
+        .brand-text h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(to right, #fff, #ffdbb5);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.2;
+        }
+
+        .brand-text p {
+            font-size: 1rem;
+            color: #aaccff;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .trust-badge {
+            background: rgba(255,255,255,0.1);
+            padding: 0.7rem 1.5rem;
+            border-radius: 60px;
+            border: 1px solid rgba(255,200,100,0.3);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.9rem;
+        }
+
+        .trust-badge i {
+            color: #ffb347;
+        }
+
+        /* Main content grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 2.5rem;
+            margin: 2rem 0 2.5rem;
+        }
+
+        /* Left side */
+        .left-panel h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .highlight {
+            color: #ffb86b;
+            border-bottom: 2px dotted #ffb86b;
+        }
+
+        .description {
+            color: #cddfff;
+            margin-bottom: 2rem;
+            line-height: 1.7;
+            font-size: 1.1rem;
+        }
+
+        .feature-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .feature-icon {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 165, 80, 0.2);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffb05a;
+            font-size: 1.3rem;
+            border: 1px solid rgba(255,200,100,0.3);
+        }
+
+        .feature-text h4 {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .feature-text p {
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* Right panel - Two Login Options */
+        .right-panel {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 2.5rem;
+            padding: 2rem;
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .login-options {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .login-card {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 1.8rem;
+            padding: 1.8rem;
+            border: 1px solid rgba(255,255,255,0.08);
+            transition: all 0.3s;
+        }
+
+        .login-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255,200,100,0.3);
+        }
+
+        .login-card-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .login-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+        }
+
+        .teacher-icon {
+            background: linear-gradient(135deg, #667eea20, #764ba220);
+            color: #ffb05a;
+        }
+
+        .student-icon {
+            background: linear-gradient(135deg, #11998e20, #38ef7d20);
+            color: #38ef7d;
+        }
+
+        .login-card-header h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .login-card p {
+            color: #a0b8d0;
+            font-size: 0.9rem;
+            margin-bottom: 1.2rem;
+            line-height: 1.5;
+        }
+
+        .login-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            width: 100%;
+            padding: 1rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .teacher-btn {
+            background: linear-gradient(135deg, #ff7b50, #ff5277);
+            color: white;
+            box-shadow: 0 10px 20px rgba(255, 82, 119, 0.3);
+        }
+
+        .student-btn {
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+            color: white;
+            box-shadow: 0 10px 20px rgba(17, 153, 142, 0.3);
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 0.8rem;
+            font-size: 0.9rem;
+        }
+
+        .register-link a {
+            color: #ffb05a;
+            text-decoration: none;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #ffb05a;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.7;
+        }
+
+        .security-note {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            font-size: 0.8rem;
+            color: #a0b8d0;
+            margin-top: 1rem;
+        }
+
+        .security-note i {
+            color: #60d460;
+        }
+
+        /* Footer */
+        .footer-links {
+            margin-top: 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .footer-links a {
+            color: #b0c8ff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: #ffb05a;
+        }
+
+        .copyright {
+            opacity: 0.5;
+        }
+
+        @media (max-width: 850px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-card {
+                padding: 2rem 1.5rem;
+            }
+            .brand-text h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background orbs -->
+    <div class="bg-orb"></div>
+    <div class="bg-orb-2"></div>
+    <div class="bg-orb-3"></div>
+
+    <!-- Main card -->
+    <div class="hero-card">
+        <!-- Logo Section -->
+        <div class="logo-section">
+            <div class="brand">
+                <div class="icon-3d">
+                    <i class="fas fa-eye"></i>
+                </div>
+                <div class="brand-text">
+                    <h1>Vision Exam</h1>
+                    <p><i class="fas fa-shield-alt"></i> AI-Powered Proctoring System</p>
+                </div>
+            </div>
+            <div class="trust-badge">
+                <i class="fas fa-certificate"></i> Trusted by 500+ Institutions
+            </div>
+        </div>
+
+        <!-- Main Content Grid -->
+        <div class="content-grid">
+            <!-- Left Panel - Features -->
+            <div class="left-panel">
+                <h2>
+                    Intelligent <span class="highlight">AI Proctoring</span><br>
+                    for Cheat-Free Exams
+                </h2>
+                <p class="description">
+                    Vision Exam uses advanced artificial intelligence to monitor students in real-time, 
+                    detect suspicious behavior, and ensure academic integrity. Experience the future of 
+                    online examinations today.
+                </p>
+
+                <div class="feature-list">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h4>Live Camera Monitoring</h4>
+                            <p>Real-time snapshot analysis with face detection</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h4>AI Cheating Detection</h4>
+                            <p>Multiple person detection, phone detection, gaze tracking</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h4>Instant Reports</h4>
+                            <p>Get detailed analytics and cheating alerts in real-time</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel - Teacher & Student Login -->
+            <div class="right-panel">
+                <div class="login-options">
+                    <!-- Teacher Login Card -->
+                    <div class="login-card">
+                        <div class="login-card-header">
+                            <div class="login-icon teacher-icon">
+                                <i class="fas fa-chalkboard-teacher"></i>
+                            </div>
+                            <h3>Teacher</h3>
+                        </div>
+                        <p>Create quizzes, monitor students, and analyze results with AI assistance.</p>
+                        
+                        <a href="{% url 'teacher_login' %}" class="login-btn teacher-btn">
+                            <i class="fas fa-sign-in-alt"></i> Teacher Login
+                        </a>
+                        <div class="register-link">
+                            New teacher? <a href="{% url 'teacher_register' %}">Register here</a>
+                        </div>
+                    </div>
+
+                    <!-- Student Login Card -->
+                    <div class="login-card">
+                        <div class="login-card-header">
+                            <div class="login-icon student-icon">
+                                <i class="fas fa-user-graduate"></i>
+                            </div>
+                            <h3>Student</h3>
+                        </div>
+                        <p>Take AI-proctored exams, track your progress, and view results.</p>
+                        
+                        <a href="{% url 'student_login' %}" class="login-btn student-btn">
+                            <i class="fas fa-sign-in-alt"></i> Student Login
+                        </a>
+                        <div class="register-link">
+                            New student? <a href="{% url 'student_register' %}">Register here</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats -->
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number">5000+</div>
+                        <div class="stat-label">Exams</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">150K+</div>
+                        <div class="stat-label">Students</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">99.8%</div>
+                        <div class="stat-label">Accuracy</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">Monitoring</div>
+                    </div>
+                </div>
+
+                <div class="security-note">
+                    <i class="fas fa-lock"></i>
+                    <span>End-to-end encrypted · ISO 27001 Certified</span>
+                    <i class="fas fa-shield"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Links -->
+        <div class="footer-links">
+            <div style="display: flex; gap: 2rem; flex-wrap: wrap;">
+                <a href="#"><i class="fas fa-question-circle"></i> About</a>
+                <a href="#"><i class="fas fa-file-alt"></i> Documentation</a>
+                <a href="#"><i class="fas fa-headset"></i> Support</a>
+                <a href="#"><i class="fas fa-shield"></i> Privacy</a>
+            </div>
+            <div class="copyright">
+                <i class="far fa-copyright"></i> 2025 Vision Exam Systems
+            </div>
+        </div>
+    </div>
+</body>
+</html>

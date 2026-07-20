@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Question · Vision Exam</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #e9f0f7, #dae5f2);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .edit-container {
+            max-width: 700px;
+            width: 100%;
+            background: white;
+            border-radius: 2.5rem;
+            box-shadow: 0 30px 60px -20px #1e3f6080;
+            overflow: hidden;
+        }
+
+        .edit-header {
+            background: linear-gradient(115deg, #1e3f60, #0f2b47);
+            padding: 2rem 2.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            color: white;
+        }
+
+        .edit-header i {
+            font-size: 2.5rem;
+            background: rgba(255,255,255,0.1);
+            width: 70px;
+            height: 70px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffaa5a;
+        }
+
+        .edit-header h1 {
+            font-weight: 700;
+            font-size: 1.8rem;
+        }
+
+        .edit-header p {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        .edit-body {
+            padding: 2.5rem;
+        }
+
+        .form-section {
+            background: #f6faff;
+            border-radius: 2rem;
+            padding: 2rem;
+            border: 1px solid #d2e3ff;
+        }
+
+        .field {
+            margin-bottom: 1.5rem;
+        }
+
+        .field label {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: #1e3f60;
+            margin-bottom: 0.3rem;
+        }
+
+        .field label i {
+            color: #ff985a;
+            width: 1.4rem;
+        }
+
+        .field input, .field textarea, .field select {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border: 2px solid #d4e3fc;
+            border-radius: 3rem;
+            font-family: 'Inter', sans-serif;
+            background: white;
+            transition: 0.2s;
+        }
+
+        .field textarea {
+            border-radius: 2rem;
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        .field input:focus, .field textarea:focus, .field select:focus {
+            outline: none;
+            border-color: #2b6396;
+            box-shadow: 0 0 0 3px rgba(43,99,150,0.15);
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .option-input {
+            display: flex;
+            align-items: center;
+            background: white;
+            border: 2px solid #d4e3fc;
+            border-radius: 3rem;
+            overflow: hidden;
+        }
+
+        .option-letter {
+            background: #1e3f60;
+            color: white;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.2rem;
+        }
+
+        .option-input input {
+            flex: 1;
+            border: none;
+            padding: 0.9rem 1rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .option-input input:focus {
+            outline: none;
+        }
+
+        .btn-save {
+            background: linear-gradient(105deg, #f0b347, #e5952a);
+            color: white;
+            border: none;
+            padding: 1.1rem;
+            border-radius: 3rem;
+            font-weight: 700;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            width: 100%;
+            margin: 1.8rem 0 0.8rem;
+        }
+
+        .btn-save:hover {
+            background: linear-gradient(105deg, #f5bf5e, #e89f3a);
+            transform: translateY(-2px);
+            box-shadow: 0 15px 25px -10px #b2721a;
+        }
+
+        .btn-cancel {
+            background: transparent;
+            border: 2px solid #cbd9ed;
+            color: #345e88;
+            padding: 0.9rem;
+            border-radius: 3rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            transition: 0.2s;
+            width: 100%;
+        }
+
+        .btn-cancel:hover {
+            background: #ecf3fd;
+        }
+
+        .delete-zone {
+            margin-top: 2.2rem;
+            padding-top: 1.5rem;
+            border-top: 2px dashed #cbd5e1;
+            text-align: center;
+        }
+
+        .delete-link {
+            color: #b22222;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 2rem;
+            border-radius: 3rem;
+            transition: 0.2s;
+            font-weight: 500;
+        }
+
+        .delete-link:hover {
+            background: #ffebeb;
+        }
+
+        @media (max-width: 550px) {
+            .options-grid { grid-template-columns: 1fr; }
+            .edit-header { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="edit-container">
+    <div class="edit-header">
+        <i class="fas fa-pen-fancy"></i>
+        <div>
+            <h1>Edit Question</h1>
+            <p><i class="fas fa-sync-alt"></i> Update question details</p>
+        </div>
+    </div>
+
+    <div class="edit-body">
+        <div class="form-section">
+            <form method="POST">
+                {% csrf_token %}
+                
+                <div class="field">
+                    <label><i class="fas fa-question-circle"></i> QUESTION</label>
+                    <textarea name="question_text" required>{{ question.question_text }}</textarea>
+                </div>
+
+                <div style="margin-bottom: 0.8rem;">
+                    <label style="margin-left: 0.3rem;"><i class="fas fa-list-ul"></i> OPTIONS</label>
+                </div>
+
+                <div class="options-grid">
+                    <div class="option-input">
+                        <span class="option-letter">A</span>
+                        <input type="text" name="option_a" value="{{ question.option_a }}" required>
+                    </div>
+                    <div class="option-input">
+                        <span class="option-letter">B</span>
+                        <input type="text" name="option_b" value="{{ question.option_b }}" required>
+                    </div>
+                    <div class="option-input">
+                        <span class="option-letter">C</span>
+                        <input type="text" name="option_c" value="{{ question.option_c }}" required>
+                    </div>
+                    <div class="option-input">
+                        <span class="option-letter">D</span>
+                        <input type="text" name="option_d" value="{{ question.option_d }}" required>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label><i class="fas fa-check-circle"></i> CORRECT OPTION</label>
+                    <select name="correct_option" required>
+                        <option value="A" {% if question.correct_option == "A" %}selected{% endif %}>A - {{ question.option_a|truncatechars:30 }}</option>
+                        <option value="B" {% if question.correct_option == "B" %}selected{% endif %}>B - {{ question.option_b|truncatechars:30 }}</option>
+                        <option value="C" {% if question.correct_option == "C" %}selected{% endif %}>C - {{ question.option_c|truncatechars:30 }}</option>
+                        <option value="D" {% if question.correct_option == "D" %}selected{% endif %}>D - {{ question.option_d|truncatechars:30 }}</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-save">
+                    <i class="fas fa-save"></i> Save Changes
+                </button>
+                <a href="javascript:history.back()" class="btn-cancel">
+                    <i class="fas fa-times"></i> Cancel
+                </a>
+            </form>
+
+            <div class="delete-zone">
+                <a href="{% url 'delete_question' question.id %}" class="delete-link" onclick="return confirm('Delete this question permanently? This action cannot be undone.')">
+                    <i class="fas fa-trash-alt"></i> Delete Question
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard | Vision Exam</title>
+    
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #f3f6fc 0%, #e9f0f9 100%);
+            min-height: 100vh;
+        }
+
+        /* Modern Header */
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 1.5rem 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff, #e0e7ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .welcome-text {
+            border-left: 2px solid rgba(255,255,255,0.2);
+            padding-left: 1.5rem;
+        }
+
+        .welcome-text h1 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+        }
+
+        .welcome-text p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logout-btn {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            text-decoration: none;
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            transition: all 0.3s;
+            border: 1px solid rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .logout-btn:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Main Container */
+        .main-container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 24px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #1e3c7210, #2a529810);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: #1e3c72;
+        }
+
+        .stat-content h3 {
+            font-size: 0.9rem;
+            color: #64748b;
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1e3c72;
+        }
+
+        /* Action Cards - Two Main Options */
+        .action-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .action-card {
+            background: white;
+            border-radius: 32px;
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            border: 1px solid rgba(255,255,255,0.8);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .action-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+
+        .action-card.manual::before {
+            background: linear-gradient(90deg, #11998e, #38ef7d);
+        }
+
+        .action-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.12);
+        }
+
+        .action-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #667eea10, #764ba210);
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #667eea;
+        }
+
+        .action-card.manual .action-icon {
+            color: #11998e;
+            background: linear-gradient(135deg, #11998e10, #38ef7d10);
+        }
+
+        .action-content {
+            flex: 1;
+        }
+
+        .action-content h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            color: #1e293b;
+        }
+
+        .action-content p {
+            color: #64748b;
+            margin-bottom: 1.2rem;
+            line-height: 1.6;
+        }
+
+        .features-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: #475569;
+            background: #f8fafc;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+        }
+
+        .feature-item i {
+            color: #10b981;
+        }
+
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .ai-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .manual-btn {
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+            color: white;
+            box-shadow: 0 10px 20px rgba(17, 153, 142, 0.3);
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        /* Section Title */
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 2.5rem 0 1.5rem;
+            background-color: #1e293b;
+        }
+
+        .section-title h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .section-title span {
+            background: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            color: #1e3c72;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        /* Quiz Grid */
+        .quiz-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .quiz-card {
+            background: white;
+            border-radius: 24px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .quiz-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1.2rem;
+        }
+
+        .quiz-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .quiz-badge {
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge-ai {
+            background: #ede9fe;
+            color: #6d28d9;
+        }
+
+        .badge-manual {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .quiz-details {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin: 0.6rem 0;
+            color: #475569;
+            font-size: 0.9rem;
+        }
+
+        .detail-item i {
+            width: 20px;
+            color: #667eea;
+        }
+
+        .quiz-actions {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: 1.2rem;
+        }
+
+        .quiz-action-btn {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.8rem;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .btn-questions {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-results {
+            background: #10b981;
+            color: white;
+        }
+
+        .btn-monitor {
+            background: #f59e0b;
+            color: white;
+        }
+
+        .quiz-action-btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(110%);
+        }
+
+        .empty-state {
+            grid-column: 1/-1;
+            background: white;
+            border-radius: 32px;
+            padding: 4rem 2rem;
+            text-align: center;
+            color: #64748b;
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            color: #667eea;
+            margin-bottom: 1.5rem;
+            opacity: 0.5;
+        }
+
+        .empty-state h3 {
+            font-size: 1.5rem;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .header-left {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .welcome-text {
+                border-left: none;
+                padding-left: 0;
+            }
+            
+            .action-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .quiz-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Modern Header -->
+<header class="header">
+    <div class="header-content">
+        <div class="header-left">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i> VisionExam
+            </div>
+            <div class="welcome-text">
+                <h1>Welcome back, {{ request.user.username }}! 👋</h1>
+                <p><i class="fas fa-calendar-alt"></i> <span id="currentDate"></span></p>
+            </div>
+        </div>
+        <a href="{% url 'logout' %}" class="logout-btn">
+            <i class="fas fa-sign-out-alt"></i>
+            <span>Logout</span>
+        </a>
+    </div>
+</header>
+
+<main class="main-container">
+    <!-- Stats Cards -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-pencil-alt"></i></div>
+            <div class="stat-content">
+                <h3>Total Quizzes</h3>
+                <div class="stat-number">{{ quizzes|length }}</div>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+            <div class="stat-content">
+                <h3>Active Quizzes</h3>
+                <div class="stat-number">{{ active_quizzes|default:"0" }}</div>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-users"></i></div>
+            <div class="stat-content">
+                <h3>Total Students</h3>
+                <div class="stat-number">{{ total_students|default:"0" }}</div>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+            <div class="stat-content">
+                <h3>Total Attempts</h3>
+                <div class="stat-number">{{ total_attempts|default:"0" }}</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Two Main Action Cards -->
+    <div class="action-cards">
+        <!-- AI Quiz Generator Card -->
+        <div class="action-card">
+            <div class="action-icon">
+                <i class="fas fa-robot"></i>
+            </div>
+            <div class="action-content">
+                <h2>AI Quiz Generator</h2>
+                <p>Let AI create intelligent questions automatically. You control the timing and settings.</p>
+                <div class="features-list">
+                    <span class="feature-item"><i class="fas fa-check"></i> AI Generated Questions</span>
+                    <span class="feature-item"><i class="fas fa-check"></i> Set Duration & Time</span>
+                    <span class="feature-item"><i class="fas fa-check"></i> Quick Setup</span>
+                </div>
+                <a href="{% url 'ai_generate_quiz' %}" class="action-btn ai-btn">
+                    <i class="fas fa-magic"></i>
+                    <span>Generate with AI</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Manual Quiz Creator Card -->
+        <div class="action-card manual">
+            <div class="action-icon">
+                <i class="fas fa-user-cog"></i>
+            </div>
+            <div class="action-content">
+                <h2>Manual Quiz Creator</h2>
+                <p>Create quizzes your way with full control over every question and setting.</p>
+                <div class="features-list">
+                    <span class="feature-item"><i class="fas fa-check"></i> Full Control</span>
+                    <span class="feature-item"><i class="fas fa-check"></i> Custom Questions</span>
+                    <span class="feature-item"><i class="fas fa-check"></i> Traditional Approach</span>
+                </div>
+                <a href="{% url 'create_quiz' %}" class="action-btn manual-btn">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>Create Manual Quiz</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Your Quizzes Section -->
+    <div class="section-title">
+        <h2><i class="fas fa-layer-group" style="margin-right: 10px;"></i> Your Quizzes</h2>
+        <span>{{ quizzes|length }} Total</span>
+    </div>
+
+    <div class="quiz-grid">
+        {% for quiz in quizzes %}
+        <div class="quiz-card">
+            <div class="quiz-header">
+                <h3 class="quiz-title">{{ quiz.title }}</h3>
+                {% if 'AI' in quiz.title %}
+                    <span class="quiz-badge badge-ai"><i class="fas fa-robot"></i> AI Generated</span>
+                {% else %}
+                    <span class="quiz-badge badge-manual"><i class="fas fa-user"></i> Manual</span>
+                {% endif %}
+            </div>
+            
+            <div class="quiz-details">
+                <div class="detail-item">
+                    <i class="fas fa-star"></i>
+                    <span>Total Marks: <strong>{{ quiz.total_marks }}</strong></span>
+                </div>
+                <div class="detail-item">
+                    <i class="fas fa-clock"></i>
+                    <span>Duration: <strong>{{ quiz.duration_minutes }} minutes</strong></span>
+                </div>
+                <div class="detail-item">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Start: <strong>{{ quiz.start_time|date:"d M Y, H:i" }}</strong></span>
+                </div>
+                <div class="detail-item">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>End: <strong>{{ quiz.end_time|date:"d M Y, H:i" }}</strong></span>
+                </div>
+            </div>
+
+            <div class="quiz-actions">
+                <a href="{% url 'add_questions' quiz.id %}" class="quiz-action-btn btn-questions">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>Questions</span>
+                </a>
+                <a href="{% url 'view_results' quiz.id %}" class="quiz-action-btn btn-results">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Results</span>
+                </a>
+                <a href="{% url 'quiz_monitoring' quiz.id %}" class="quiz-action-btn btn-monitor">
+                    <i class="fas fa-eye"></i>
+                    <span>Monitor</span>
+                </a>
+            </div>
+        </div>
+        {% empty %}
+        <div class="empty-state">
+            <i class="fas fa-smile-wink"></i>
+            <h3>No Quizzes Yet!</h3>
+            <p>Create your first quiz using AI Generator or Manual Creator above.</p>
+        </div>
+        {% endfor %}
+    </div>
+</main>
+
+<script>
+    // Set current date
+    document.getElementById('currentDate').innerHTML = new Date().toLocaleDateString('en-US', { 
+        weekday: 'long', 
+        year: 'numeric', 
+        month: 'long', 
+        day: 'numeric' 
+    });
+</script>
+
+</body>
+</html>

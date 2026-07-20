@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ quiz.title }} - Take Quiz</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .quiz-header {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .quiz-title {
+            font-size: 28px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .timer-box {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .timer {
+            font-size: 36px;
+            font-weight: bold;
+            font-family: monospace;
+        }
+
+        .camera-status {
+            background: #f0f0f0;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .camera-active {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .camera-inactive {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .detection-status {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 10px;
+            font-size: 12px;
+        }
+
+        .detection-item {
+            flex: 1;
+            text-align: center;
+            padding: 5px;
+            border-radius: 5px;
+        }
+
+        .detection-item.warning {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .detection-item.safe {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .question-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .question-text {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+            user-select: text;
+            -webkit-user-select: text;
+        }
+
+        .options {
+            margin-left: 20px;
+        }
+
+        .option {
+            display: block;
+            margin: 12px 0;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+            user-select: text;
+            -webkit-user-select: text;
+        }
+
+        .option:hover {
+            background: #e9ecef;
+        }
+
+        .option input {
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .warning {
+            background: #fff3cd;
+            color: #856404;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.6; }
+            100% { opacity: 1; }
+        }
+
+        .alert-pulse {
+            animation: pulse 1s ease-in-out;
+        }
+
+        .custom-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 400px;
+            text-align: center;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .modal-message {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .modal-btn {
+            padding: 10px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .modal-btn:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body oncopy="return false" onpaste="return false" oncut="return false" oncontextmenu="return false" ondragstart="return false">
+    <div class="container">
+        <div class="quiz-header">
+            <div class="quiz-title">{{ quiz.title }}</div>
+            <div class="timer-box">
+                <div>Time Remaining</div>
+                <div class="timer" id="timer">--:--</div>
+            </div>
+            <div class="camera-status" id="cameraStatus">
+                <i class="fas fa-video-slash"></i> Camera not started
+            </div>
+            <div class="detection-status" id="detectionStatus">
+                <div class="detection-item" id="faceStatus">👤 Faces: --</div>
+                <div class="detection-item" id="mobileStatus">📱 Mobile: --</div>
+                <div class="detection-item" id="eyeStatus">👁️ Eyes: --</div>
+            </div>
+        </div>
+
+        {% if previous_alerts > 0 %}
+        <div class="warning">
+            <i class="fas fa-exclamation-triangle"></i> Warning: {{ previous_alerts }} cheating alert(s) already recorded
+        </div>
+        {% endif %}
+
+        <form method="post" id="quizForm">
+            {% csrf_token %}
+            <input type="hidden" name="cheating_detected" id="cheatingDetected" value="false">
+            
+            {% for q in questions %}
+            <div class="question-card">
+                <div class="question-text">
+                    {{ forloop.counter }}. {{ q.question_text }}
+                </div>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="question_{{ q.id }}" value="A" required>
+                        <strong>A.</strong> {{ q.option_a }}
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="question_{{ q.id }}" value="B" required>
+                        <strong>B.</strong> {{ q.option_b }}
+                    </label>
+                    {% if q.option_c %}
+                    <label class="option">
+                        <input type="radio" name="question_{{ q.id }}" value="C" required>
+                        <strong>C.</strong> {{ q.option_c }}
+                    </label>
+                    {% endif %}
+                    {% if q.option_d %}
+                    <label class="option">
+                        <input type="radio" name="question_{{ q.id }}" value="D" required>
+                        <strong>D.</strong> {{ q.option_d }}
+                    </label>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+            <button type="submit" class="submit-btn" id="submitBtn">Submit Quiz</button>
+        </form>
+    </div>
+
+    <!-- Custom Modal -->
+    <div id="customModal" class="custom-modal">
+        <div class="modal-content">
+            <div class="modal-icon" id="modalIcon">⚠️</div>
+            <div class="modal-title" id="modalTitle">Cheating Alert!</div>
+            <div class="modal-message" id="modalMessage">Loading...</div>
+            <button class="modal-btn" id="modalBtn" onclick="closeModal()">OK</button>
+        </div>
+    </div>
+
+    <script>
+        console.log("Page loaded");
+        
+        // Timer Setup
+        let totalSeconds = {{ quiz.duration_minutes }} * 60;
+        let examSubmitted = false;
+        let nofaceCount = {{ attempt.noface_count|default:0 }};
+        let facesCount = {{ attempt.faces_count|default:0 }};
+        let mobileCount = {{ attempt.mobile_count|default:0 }};
+        let eyesCount = {{ attempt.eyes_count|default:0 }};
+        let clientCount = {{ attempt.client_count|default:0 }};
+        const maxAlerts = 3;
+        
+        // Track if page was hidden
+        let wasHidden = false;
+        
+        // Custom Modal & Cooldown
+        let modalResolve = null;
+        let isCooldown = false;
+        
+        function showModal(icon, title, message) {
+            return new Promise((resolve) => {
+                modalResolve = resolve;
+                document.getElementById('modalIcon').innerHTML = icon;
+                document.getElementById('modalTitle').innerHTML = title;
+                document.getElementById('modalMessage').innerHTML = message;
+                document.getElementById('customModal').style.display = 'flex';
+            });
+        }
+        
+        function closeModal() {
+            document.getElementById('customModal').style.display = 'none';
+            if (modalResolve) {
+                modalResolve();
+                modalResolve = null;
+            }
+            // Start a 4-second cooldown after closing the modal
+            isCooldown = true;
+            setTimeout(() => {
+                isCooldown = false;
+            }, 4000);
+        }
+        
+        // Timer function
+        function updateTimerDisplay() {
+            const timerElement = document.getElementById('timer');
+            if (!timerElement) return;
+            let minutes = Math.floor(totalSeconds / 60);
+            let seconds = totalSeconds % 60;
+            timerElement.innerHTML = `${minutes}:${seconds < 10 ? '0' + seconds : seconds}`;
+        }
+        
+        function startTimer() {
+            if (totalSeconds <= 0) {
+                document.getElementById('timer').innerHTML = "0:00";
+                return;
+            }
+            updateTimerDisplay();
+            const interval = setInterval(() => {
+                if (examSubmitted) {
+                    clearInterval(interval);
+                    return;
+                }
+                if (totalSeconds <= 0) {
+                    clearInterval(interval);
+                    showModal('⏰', 'Time\'s Up!', 'Quiz will be submitted automatically.')
+                        .then(() => {
+                            examSubmitted = true;
+                            document.getElementById('quizForm').submit();
+                        });
+                } else {
+                    totalSeconds--;
+                    updateTimerDisplay();
+                }
+            }, 1000);
+        }
+        startTimer();
+        
+        // Update detection status display
+        function updateDetectionStatus(faces, mobile, eyes) {
+            const faceElem = document.getElementById('faceStatus');
+            const mobileElem = document.getElementById('mobileStatus');
+            const eyeElem = document.getElementById('eyeStatus');
+            
+            if (faceElem) {
+                if (faces > 1) {
+                    faceElem.className = 'detection-item warning';
+                    faceElem.innerHTML = `👤 Faces: ${faces} ⚠️`;
+                } else if (faces === 0) {
+                    faceElem.className = 'detection-item warning';
+                    faceElem.innerHTML = `👤 No face detected ⚠️`;
+                } else {
+                    faceElem.className = 'detection-item safe';
+                    faceElem.innerHTML = `👤 Faces: ${faces} ✓`;
+                }
+            }
+            
+            if (mobileElem) {
+                if (mobile) {
+                    mobileElem.className = 'detection-item warning';
+                    mobileElem.innerHTML = `📱 Mobile Detected! ⚠️`;
+                } else {
+                    mobileElem.className = 'detection-item safe';
+                    mobileElem.innerHTML = `📱 Mobile: No ✓`;
+                }
+            }
+            
+            if (eyeElem) {
+                if (eyes) {
+                    eyeElem.className = 'detection-item warning';
+                    eyeElem.innerHTML = `👁️ Eyes not detected ⚠️`;
+                } else {
+                    eyeElem.className = 'detection-item safe';
+                    eyeElem.innerHTML = `👁️ Eyes: Open ✓`;
+                }
+            }
+        }
+        
+        // Camera Setup
+        const video = document.createElement('video');
+        video.autoplay = true;
+        video.style.display = 'none';
+        document.body.appendChild(video);
+        
+        function updateCameraStatus(active, message) {
+            const statusDiv = document.getElementById('cameraStatus');
+            if (active) {
+                statusDiv.innerHTML = '<i class="fas fa-video"></i> ' + message;
+                statusDiv.className = 'camera-status camera-active';
+            } else {
+                statusDiv.innerHTML = '<i class="fas fa-video-slash"></i> ' + message;
+                statusDiv.className = 'camera-status camera-inactive';
+            }
+        }
+        
+        // Cheating alert function
+        async function cheatingAlert(message, type, currentCount = null) {
+            if (examSubmitted) return;
+            
+            const statusDiv = document.getElementById('cameraStatus');
+            statusDiv.classList.add('alert-pulse');
+            setTimeout(() => statusDiv.classList.remove('alert-pulse'), 1000);
+            
+            // Sync with backend if alert is client-side (copy-paste, tab switch, right-click, etc.)
+            if (type !== 'faces' && type !== 'mobile' && type !== 'eyes' && type !== 'noface') {
+                if (currentCount === null) {
+                    clientCount++;
+                    currentCount = clientCount;
+                }
+                fetch('{% url "save_snapshot" quiz.id %}', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': '{{ csrf_token }}'
+                    },
+                    body: JSON.stringify({ client_alert: true, reason: type })
+                })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.client_count !== undefined) {
+                        clientCount = data.client_count;
+                        if (clientCount >= maxAlerts) {
+                            triggerAutoSubmit();
+                        }
+                    }
+                })
+                .catch(err => console.log('Error syncing alert:', err));
+            }
+            
+            const isMax = currentCount >= maxAlerts;
+            const icon = isMax ? '🚫' : '⚠️';
+            const title = isMax ? 'Maximum Alerts Reached!' : 'Cheating Alert!';
+            const fullMessage = message + `\n\nWarning ${currentCount} of ${maxAlerts}`;
+            
+            await showModal(icon, title, fullMessage);
+            
+            if (currentCount >= maxAlerts) {
+                triggerAutoSubmit();
+            }
+        }
+
+        async function triggerAutoSubmit() {
+            if (examSubmitted) return;
+            document.getElementById('cheatingDetected').value = 'true';
+            await showModal('🚫', 'Quiz Submitted', 'Maximum cheating alerts reached. Quiz has been submitted.');
+            examSubmitted = true;
+            document.getElementById('quizForm').submit();
+        }
+        
+        // Request camera access
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+            navigator.mediaDevices.getUserMedia({ video: true })
+                .then(function(stream) {
+                    video.srcObject = stream;
+                    updateCameraStatus(true, 'Camera active - Monitoring enabled');
+                    
+                    setInterval(function() {
+                        if (examSubmitted) return;
+                        
+                        // Don't send snapshot if alert modal is open or during cooldown
+                        if (document.getElementById('customModal').style.display === 'flex' || isCooldown) {
+                            return;
+                        }
+                        
+                        const canvas = document.createElement('canvas');
+                        canvas.width = 320;
+                        canvas.height = 240;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+                        const imageData = canvas.toDataURL('image/jpeg');
+                        
+                        fetch('{% url "save_snapshot" quiz.id %}', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'X-CSRFToken': '{{ csrf_token }}'
+                            },
+                            body: JSON.stringify({ image: imageData })
+                        })
+                        .then(res => res.json())
+                        .then(data => {
+                            console.log("Detection data:", data);
+                            
+                            // Update local counts with server counts to keep synced
+                            if (data.noface_count !== undefined) nofaceCount = data.noface_count;
+                            if (data.faces_count !== undefined) facesCount = data.faces_count;
+                            if (data.mobile_count !== undefined) mobileCount = data.mobile_count;
+                            if (data.eyes_count !== undefined) eyesCount = data.eyes_count;
+                            if (data.client_count !== undefined) clientCount = data.client_count;
+                            
+                            updateDetectionStatus(
+                                data.faces_detected || 0,
+                                data.mobile_detected || false,
+                                data.eye_closed || false
+                            );
+                            
+                            if (data.faces_detected === 0) {
+                                cheatingAlert('No face detected in frame! Please look at the camera.', 'noface', nofaceCount);
+                            }
+                            else if (data.faces_detected > 1) {
+                                cheatingAlert(`${data.faces_detected} people detected in frame! Please ensure only you are visible.`, 'faces', facesCount);
+                            }
+                            else if (data.mobile_detected) {
+                                cheatingAlert('Mobile phone detected! Please keep all electronic devices away.', 'mobile', mobileCount);
+                            }
+                            else if (data.eye_closed) {
+                                cheatingAlert('Eyes not detected! Please look at the screen continuously.', 'eyes', eyesCount);
+                            }
+                        })
+                        .catch(err => console.log('Snapshot error:', err));
+                    }, 3000);
+                })
+                .catch(function(err) {
+                    console.log('Camera error:', err);
+                    updateCameraStatus(false, 'Camera access denied - Monitoring disabled');
+                    updateDetectionStatus(0, false, false);
+                });
+        } else {
+            updateCameraStatus(false, 'Camera not supported in this browser');
+        }
+        
+        // ============ STRONG COPY-PASTE PREVENTION ============
+        function preventCopy(e) {
+            if (!examSubmitted) {
+                e.preventDefault();
+                e.stopPropagation();
+                e.stopImmediatePropagation();
+                cheatingAlert('❌ Copying is not allowed during the exam!', 'copy');
+                return false;
+            }
+        }
+
+        function preventPaste(e) {
+            if (!examSubmitted) {
+                e.preventDefault();
+                e.stopPropagation();
+                e.stopImmediatePropagation();
+                cheatingAlert('❌ Pasting is not allowed during the exam!', 'paste');
+                return false;
+            }
+        }
+
+        function preventCut(e) {
+            if (!examSubmitted) {
+                e.preventDefault();
+                e.stopPropagation();
+                e.stopImmediatePropagation();
+                cheatingAlert('❌ Cutting is not allowed during the exam!', 'cut');
+                return false;
+            }
+        }
+
+        document.addEventListener('copy', preventCopy);
+        document.addEventListener('paste', preventPaste);
+        document.addEventListener('cut', preventCut);
+
+        // Disable right click
+        document.addEventListener('contextmenu', function(e) {
+            if (!examSubmitted) {
+                e.preventDefault();
+                cheatingAlert('❌ Right click is disabled during the exam!', 'context');
+                return false;
+            }
+        });
+
+        // Disable keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (!examSubmitted) {
+                if ((e.ctrlKey || e.metaKey) && (e.key === 'c' || e.key === 'v' || e.key === 'x')) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    cheatingAlert(`❌ ${e.key.toUpperCase()} shortcut is disabled!`, 'shortcut');
+                    return false;
+                }
+                if (e.key === 'F12') {
+                    e.preventDefault();
+                    cheatingAlert('❌ Developer tools are disabled!', 'devtools');
+                    return false;
+                }
+            }
+        });
+        
+        // Tab switching detection (only on minimize/tab change)
+        document.addEventListener('visibilitychange', function() {
+            if (document.hidden && !examSubmitted) {
+                wasHidden = true;
+                cheatingAlert('⚠️ Tab switching or window minimized detected! Please stay on quiz page.', 'visibility');
+            } else if (!document.hidden && wasHidden) {
+                wasHidden = false;
+                console.log("Page visible again");
+            }
+        });
+        
+        // Prevent multiple submissions
+        document.getElementById('quizForm').addEventListener('submit', function(e) {
+            if (examSubmitted) {
+                e.preventDefault();
+                return;
+            }
+            examSubmitted = true;
+            document.getElementById('submitBtn').disabled = true;
+            document.getElementById('submitBtn').innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
+        });
+        
+        // Confirm before leaving
+        window.addEventListener('beforeunload', function(e) {
+            if (!examSubmitted) {
+                e.preventDefault();
+                e.returnValue = 'Quiz in progress. Are you sure you want to leave?';
+            }
+        });
+        
+        // Initial status
+        updateDetectionStatus(0, false, false);
+    </script>
+</body>
+</html>
